@@ -1,6 +1,12 @@
 <template>
-  <div class="view-home">
+  <div class="view-home" :class="{ 'view-home--dark': isDark }">
     <section class="view-home__hero">
+      <div class="view-home__hero-moon" aria-hidden="true">
+        <svg class="view-home__hero-moon-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="50" fill="rgba(255,255,255,0.12)" />
+          <circle cx="60" cy="60" r="42" fill="rgba(255,255,255,0.08)" />
+        </svg>
+      </div>
       <div class="view-home__hero-inner">
         <div class="view-home__hero-content">
           <h1 class="view-home__hero-title">
@@ -184,8 +190,10 @@
 
 <script setup lang="ts">
 import { useI18n } from "vue-i18n";
+import { useTheme } from "../composables/useTheme";
 
 const { t } = useI18n();
+const { isDark } = useTheme();
 </script>
 
 <style lang="scss" scoped>
@@ -195,6 +203,31 @@ const { t } = useI18n();
 
 .view-home__hero {
   padding: 3rem 1.5rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.view-home__hero-moon {
+  position: absolute;
+  top: 2rem;
+  right: 10%;
+  width: 180px;
+  height: 180px;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  pointer-events: none;
+}
+
+.view-home--dark .view-home__hero-moon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.view-home__hero-moon-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.15));
 }
 
 .view-home__hero-inner {
@@ -233,7 +266,7 @@ const { t } = useI18n();
 }
 
 .view-home__hero-title-line2 {
-  color: var(--website-secondary);
+  color: var(--website-primary);
 }
 
 .view-home__hero-subtitle {
@@ -265,33 +298,36 @@ const { t } = useI18n();
   box-shadow: var(--website-shadow-sm);
 
   &--primary {
-    background: var(--website-secondary);
+    background: var(--website-primary);
     color: #fff;
+    border-radius: 9999px;
 
     &:hover {
-      background: var(--website-secondary-hover);
+      background: var(--website-primary-hover);
       color: #fff;
     }
   }
 
   &--secondary {
     background: transparent;
-    color: var(--website-secondary);
-    border: 2px solid var(--website-secondary);
+    color: var(--website-primary);
+    border: 2px solid var(--website-primary);
+    border-radius: 9999px;
 
     &:hover {
-      background: rgba(46, 125, 50, 0.08);
+      background: rgba(18, 143, 131, 0.08);
     }
   }
 
   &--white-outline {
     background: #fff;
-    color: var(--website-secondary);
+    color: var(--website-primary);
     border: 2px solid #fff;
+    border-radius: 9999px;
 
     &:hover {
       background: rgba(255, 255, 255, 0.9);
-      color: var(--website-secondary-hover);
+      color: var(--website-primary-hover);
     }
   }
 
@@ -325,10 +361,14 @@ const { t } = useI18n();
 }
 
 .view-home__stats {
-  background: rgba(46, 125, 50, 0.06);
+  background: rgba(142, 214, 206, 0.25);
   padding: 2.5rem 1.5rem;
   border-top: 1px solid var(--website-border);
   border-bottom: 1px solid var(--website-border);
+}
+
+.view-home--dark .view-home__stats {
+  background: rgba(18, 143, 131, 0.12);
 }
 
 .view-home__stats-inner {
@@ -350,7 +390,7 @@ const { t } = useI18n();
   display: block;
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--website-secondary);
+  color: var(--website-primary);
   margin-bottom: 0.25rem;
 }
 
@@ -365,7 +405,11 @@ const { t } = useI18n();
 }
 
 .view-home__solutions {
-  background: #f8f9fa;
+  background: rgba(142, 214, 206, 0.12);
+}
+
+.view-home--dark .view-home__solutions {
+  background: rgba(18, 143, 131, 0.08);
 }
 
 .view-home__section-title {
@@ -373,7 +417,7 @@ const { t } = useI18n();
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--website-secondary);
+  color: var(--website-primary);
   margin: 0 0 0.5rem;
 }
 
@@ -427,8 +471,8 @@ const { t } = useI18n();
 .view-home__card-icon {
   width: 48px;
   height: 48px;
-  background: rgba(46, 125, 50, 0.12);
-  color: var(--website-secondary);
+  background: rgba(18, 143, 131, 0.12);
+  color: var(--website-primary);
   border-radius: var(--website-radius);
   display: flex;
   align-items: center;
@@ -484,7 +528,7 @@ const { t } = useI18n();
   width: 20px;
   height: 20px;
   flex-shrink: 0;
-  background: rgba(46, 125, 50, 0.2);
+  background: rgba(18, 143, 131, 0.2);
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
@@ -492,7 +536,7 @@ const { t } = useI18n();
 
   &::after {
     content: "✓";
-    color: var(--website-secondary);
+    color: var(--website-primary);
     font-size: 0.75rem;
     font-weight: 700;
   }
@@ -578,7 +622,7 @@ const { t } = useI18n();
   width: 44px;
   height: 44px;
   flex-shrink: 0;
-  background: rgba(46, 125, 50, 0.12);
+  background: rgba(18, 143, 131, 0.12);
   border-radius: var(--website-radius);
   display: flex;
   align-items: center;
@@ -595,7 +639,7 @@ const { t } = useI18n();
 }
 
 .view-home__cta-banner {
-  background: var(--website-secondary);
+  background: var(--website-primary);
   padding: 4rem 1.5rem;
   text-align: center;
 }
