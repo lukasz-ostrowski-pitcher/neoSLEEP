@@ -2,9 +2,17 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "composite": true,
-    "types": ["vitest/globals"],
+    "emitDeclarationOnly": true,
+    "types": ["vitest/globals", "vite/client"],
     "baseUrl": ".",
-    "paths": { "@i18n/*": ["../../i18n/*"] }
+    "paths": {
+      "@i18n/*":    ["../../platform/i18n/*"],
+      "@brand/*":   ["../../platform/brand/*"],
+      "@shared/*":  ["../../platform/shared/*"],
+      "@api":       ["../../packages/api/src/index.ts"],
+      "@ui":        ["../../packages/ui/src/index.ts"],
+      "@stores":    ["../../packages/stores/src/index.ts"]
+    }
   },
-  "include": ["src"]
+  "include": ["src", "../../platform/i18n", "../../platform/shared"]
 }
